@@ -2,6 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Check if cvData is available (loaded from data.js)
     if (typeof cvData !== 'undefined') {
         renderCV(cvData);
+        initManageBar(cvData);
     } else {
         console.error('cvData is not defined. Make sure data.js is loaded correctly.');
         document.body.innerHTML = '<h1 style="text-align:center; margin-top: 50px; color: red;">Error: data.js not loaded.</h1>';
@@ -9,22 +10,44 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function renderCV(data) {
+    // Support role presets (?role=rails|devops|architect) and URL overrides (?title=...&email=...&phone=...)
+    const urlParams = new URLSearchParams(window.location.search);
+    const roleKey = urlParams.get('role');
+    const preset = (typeof cvPresets !== 'undefined' && roleKey && cvPresets[roleKey]) ? cvPresets[roleKey] : null;
+
+    const activeTitle = urlParams.get('title') || (preset && preset.title) || data.profile.title;
+    const activeSummary = (preset && preset.summary) || data.summary;
+    const emailValue = urlParams.get('email') || data.profile.email;
+    const phoneValue = urlParams.get('phone') || data.profile.phone;
+
     // Profile
+    document.title = `${data.profile.name} - ${activeTitle}`;
     document.getElementById('profile-name').textContent = data.profile.name;
-    document.getElementById('profile-title').textContent = data.profile.title;
+    document.getElementById('profile-title').textContent = activeTitle;
     document.getElementById('profile-dob').textContent = data.profile.dob;
-    document.getElementById('profile-email').textContent = data.profile.email;
-    document.getElementById('profile-email').href = `mailto:${data.profile.email}`;
     document.getElementById('profile-location').textContent = data.profile.location;
     document.getElementById('profile-linkedin').textContent = data.profile.linkedin;
     document.getElementById('profile-linkedin').href = data.profile.linkedin_url;
+
+    // Email
+    const emailContainer = document.getElementById('email-container');
+    const emailEl = document.getElementById('profile-email');
+    if (emailContainer && emailEl) {
+        if (emailValue && emailValue.trim() !== "") {
+            emailEl.textContent = emailValue;
+            emailEl.href = `mailto:${emailValue}`;
+            emailContainer.style.display = 'block';
+        } else {
+            emailContainer.style.display = 'none';
+        }
+    }
 
     // Phone
     const phoneContainer = document.getElementById('phone-container');
     const phoneEl = document.getElementById('profile-phone');
     if (phoneContainer && phoneEl) {
-        if (data.profile.phone && data.profile.phone.trim() !== "") {
-            phoneEl.textContent = data.profile.phone;
+        if (phoneValue && phoneValue.trim() !== "") {
+            phoneEl.textContent = phoneValue;
             phoneContainer.style.display = 'block';
         } else {
             phoneContainer.style.display = 'none';
@@ -43,7 +66,7 @@ function renderCV(data) {
     }
 
     // Summary
-    document.getElementById('summary-content').innerHTML = data.summary;
+    document.getElementById('summary-content').innerHTML = activeSummary;
 
     // Skills
     const skillsGrid = document.getElementById('skills-grid');
@@ -135,4 +158,78 @@ function renderCV(data) {
             <div class="company">${data.education.school}</div>
         `;
     }
+}
+
+function initManageBar(data) {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('manage') !== '1') return;
+
+    const bar = document.createElement('form');
+    bar.className = 'manage-bar';
+
+    const roleSelect = document.createElement('select');
+    roleSelect.name = 'role';
+    const roles = [
+        { value: '', label: 'Default (Rails & DevOps)' },
+        { value: 'rails', label: 'Ruby on Rails Engineer' },
+        { value: 'devops', label: 'Software & DevOps Engineer' },
+        { value: 'architect', label: 'Cloud Solutions Architect' }
+    ];
+    const currentRole = urlParams.get('role') || '';
+    roles.forEach(r => {
+        const opt = document.createElement('option');
+        opt.value = r.value;
+        opt.textContent = r.label;
+        if (r.value === currentRole) opt.selected = true;
+        roleSelect.appendChild(opt);
+    });
+
+    const titleInput = document.createElement('input');
+    titleInput.type = 'text';
+    titleInput.name = 'title';
+    titleInput.placeholder = 'Custom title override (optional)';
+    titleInput.value = urlParams.get('title') || '';
+
+    const emailInput = document.createElement('input');
+    emailInput.type = 'email';
+    emailInput.name = 'email';
+    emailInput.placeholder = 'Email (for PDF)';
+    emailInput.value = urlParams.get('email') || '';
+
+    const phoneInput = document.createElement('input');
+    phoneInput.type = 'text';
+    phoneInput.name = 'phone';
+    phoneInput.placeholder = 'Phone (for PDF)';
+    phoneInput.value = urlParams.get('phone') || '';
+
+    const applyBtn = document.createElement('button');
+    applyBtn.type = 'submit';
+    applyBtn.textContent = 'Apply';
+
+    const printBtn = document.createElement('button');
+    printBtn.type = 'button';
+    printBtn.className = 'print-action';
+    printBtn.textContent = 'Print / Save PDF';
+    printBtn.addEventListener('click', () => window.print());
+
+    bar.append(roleSelect, titleInput, emailInput, phoneInput, applyBtn, printBtn);
+
+    bar.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nextParams = new URLSearchParams();
+        nextParams.set('manage', '1');
+        if (roleSelect.value) nextParams.set('role', roleSelect.value);
+        if (titleInput.value.trim()) nextParams.set('title', titleInput.value.trim());
+        if (emailInput.value.trim()) nextParams.set('email', emailInput.value.trim());
+        if (phoneInput.value.trim()) nextParams.set('phone', phoneInput.value.trim());
+        const newUrl = `${window.location.pathname}?${nextParams.toString()}`;
+        window.history.replaceState({}, '', newUrl);
+        renderCV(data);
+    });
+
+    roleSelect.addEventListener('change', () => {
+        bar.requestSubmit();
+    });
+
+    document.body.insertBefore(bar, document.body.firstChild);
 }

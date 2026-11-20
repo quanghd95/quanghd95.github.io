@@ -1,7 +1,7 @@
 const cvData = {
     "profile": {
         "name": "Hà Đức Quảng",
-        "title": "Senior Ruby on Rails & Cloud Systems Architect",
+        "title": "Senior Ruby on Rails & DevOps Engineer",
         "email": "",
         "phone": "",
         "location": "Hanoi, Vietnam",
@@ -10,43 +10,39 @@ const cvData = {
         "dob": "Aug 1995",
         "status": "Open to Work"
     },
-    "summary": "<strong>Senior Ruby on Rails & Cloud Systems Architect</strong> with <strong>6+ years of Full-stack experience</strong> specializing in enterprise Ruby on Rails (Rails 7.1), Cloud Native (AWS/OCI, Kubernetes GitOps), AI Agent Integration, and Industrial IoT systems. <strong>AWS Certified Solutions Architect – Professional</strong>. Expert in high-concurrency architecture, eBPF network observability, automated GitOps deployment, and AI-driven R&D orchestration.",
+    "summary": "<strong>Senior Ruby on Rails & DevOps Engineer</strong> with <strong>7+ years of experience</strong> designing and operating high-concurrency SaaS backends, <strong>AWS / OCI Kubernetes</strong> infrastructure, and Industrial IoT systems. <strong>AWS Certified Solutions Architect – Professional</strong>. Proven track record in zero-downtime cloud migrations (99.95% availability, up to 70% cost reduction), FluxCD GitOps, Cilium eBPF observability, and automated CI/CD pipelines.",
     "skills": [
         {
-            "category": "Backend & Architecture",
-            "items": "<strong>Ruby on Rails 7.1</strong>, Microservices, Domain-Driven Design (DDD), Event-Driven Architecture, Sidekiq, Dual Redis Isolation, RESTful APIs."
+            "category": "Languages & Backend",
+            "items": "<strong>Ruby</strong>, <strong>Ruby on Rails</strong>, Python, SQL, Microservices, Event-Driven Architecture, Sidekiq, RESTful APIs."
         },
         {
             "category": "Cloud & Infrastructure",
-            "items": "<strong>OCI (Oracle Cloud)</strong>, <strong>AWS</strong>, Kubernetes (OKE/EKS), <strong>FluxCD (GitOps)</strong>, <strong>Cilium eBPF CNI</strong>, Terraform (3-layer IaC), Helm, Docker."
+            "items": "<strong>AWS</strong> (ECS, Lambda, RDS/Aurora, SQS/SNS, EventBridge, Athena, S3, VPC), <strong>OCI</strong>, Kubernetes (EKS/OKE), <strong>Terraform</strong>, CloudFormation, <strong>FluxCD (GitOps)</strong>, <strong>Cilium eBPF CNI</strong>, Helm, Docker."
         },
         {
-            "category": "AI & R&D Automation",
-            "items": "<strong>AI Agentic Orchestration</strong> (Multi-agent workflows, 10x R&D velocity), LLM Integration, Technical Documentation (48 ADRs, 262 Docs)."
+            "category": "Databases & Caching",
+            "items": "<strong>PostgreSQL</strong> (HA, PostGIS), <strong>Redis</strong> (State/Cache Isolation, ElastiCache), InfluxDB."
         },
         {
-            "category": "Mobile & Industrial IoT",
-            "items": "<strong>Flutter (Cross-Platform)</strong>, Clean Architecture, BLoC, BLE/SoftAP, Mosquitto MQTT (TLS/SSL), Industrial IoT Systems."
+            "category": "Observability & DevOps",
+            "items": "<strong>VictoriaMetrics</strong>, <strong>Grafana</strong>, <strong>Loki</strong>, Prometheus, RSpec (≥90% coverage), CI/CD (GitHub Actions), Zero-Downtime Deployment."
         },
         {
-            "category": "Observability & Databases",
-            "items": "<strong>VictoriaMetrics</strong>, <strong>Grafana</strong>, <strong>Loki</strong>, Prometheus, InfluxDB, PostgreSQL (PostGIS / HA), Redis State/Cache Isolation."
-        },
-        {
-            "category": "Testing & DevOps QA",
-            "items": "RSpec (≥90% test coverage), CI/CD Pipelines (GitHub Actions), Zero-Downtime Deployment."
+            "category": "Mobile, IoT & AI Tooling",
+            "items": "<strong>Flutter</strong> (Dart, Clean Architecture, BLoC), Mosquitto MQTT (TLS/SSL), BLE/SoftAP provisioning, Multi-Agent AI Workflows & LLM Integration."
         }
     ],
     "experience": [
         {
-            "title": "Founder & Principal Architect",
+            "title": "Founder & Lead Systems Architect",
             "company": "IoT-SuperBox.com",
             "date": "Mar 2024 – Present",
             "details": [
-                "Architected a high-scale <strong>Ruby on Rails 7.1</strong> SaaS backend (63K+ LOC, 59 Models, 96 Services, 58 DB Tables) with 218 RSpec test suites achieving ≥90% coverage.",
-                "Engineered cross-platform <strong>Flutter Mobile App</strong> (29K+ LOC) using Clean Architecture and BLoC state management for BLE/SoftAP hardware provisioning.",
-                "Designed production <strong>Kubernetes cluster on OCI</strong> powered by <strong>FluxCD GitOps</strong>, <strong>Cilium eBPF CNI</strong>, 3-layer Terraform IaC, high-availability <strong>VictoriaMetrics, Grafana & Loki Observability Stack</strong>, and Dual Redis State/Cache isolation.",
-                "Applied <strong>AI Agentic Orchestration</strong> to accelerate R&D velocity by 10x while maintaining 48 ADRs and 262 bilingual technical documents."
+                "Architected a multi-tenant <strong>Ruby on Rails 7.1</strong> SaaS backend (59 Models, 96 Service Objects, 58 DB Tables) backed by 218 RSpec test suites achieving ≥90% coverage.",
+                "Engineered a cross-platform <strong>Flutter Mobile App</strong> using Clean Architecture and BLoC state management for BLE/SoftAP hardware provisioning.",
+                "Designed and automated a production <strong>Kubernetes cluster on OCI</strong> powered by <strong>FluxCD GitOps</strong>, <strong>Cilium eBPF CNI</strong>, 3-layer Terraform IaC, high-availability <strong>VictoriaMetrics, Grafana & Loki</strong> observability stack, and Dual Redis State/Cache isolation.",
+                "Implemented multi-agent AI engineering workflows to automate RSpec test synthesis, schema verification, and bilingual documentation maintenance (48 ADRs, 262 technical docs)."
             ]
         },
         {
@@ -55,7 +51,7 @@ const cvData = {
             "date": "Apr 2020 – Mar 2024",
             "details": [
                 "Led migration of mission-critical Rails applications from VMware on-premise to <strong>AWS Cloud</strong>, maintaining 99.95% availability.",
-                "Designed secure AWS multi-account architecture, Transit Gateway, VPN, and Direct Connect connectivity.",
+                "Designed secure AWS multi-account architecture, VPC, VPN, and Direct Connect connectivity.",
                 "Migrated legacy databases to <strong>Amazon RDS / Aurora PostgreSQL</strong> with zero cutover downtime or data loss.",
                 "Automated multi-environment infrastructure provisioning (Dev/Staging/Prod) using 3-layer <strong>Terraform & CloudFormation</strong>.",
                 "Optimized EC2 auto-scaling and instance rightsizing, saving 25% on monthly cloud computing expenditure."
@@ -75,36 +71,27 @@ const cvData = {
     ],
     "projects": [
         {
-            "title": "Cloud-Native Industrial IoT Observability & Telemetry Stack",
-            "tech": "Mosquitto MQTT, VictoriaMetrics, Grafana, Loki, Cilium eBPF, OCI OKE",
-            "details": [
-                "Engineered end-to-end IoT data ingestion, monitoring, and telemetry visualization using TLS-secured Mosquitto MQTT broker integrated with high-availability <strong>VictoriaMetrics, Grafana & Loki Observability Stack</strong>.",
-                "Secured inter-service pod communication using Cilium eBPF network policies and automated log collection via Loki."
-            ]
-        },
-        {
             "title": "Real-Time User Geolocation & Spatial Analytics Platform (AWS)",
             "tech": "Ruby on Rails, PostgreSQL (PostGIS), Amazon Athena, Sidekiq, AWS S3, AWS ECS, Terraform",
             "details": [
-                "Architected a spatial analytics engine on <strong>Ruby on Rails</strong> and <strong>PostgreSQL (PostGIS)</strong> to process and query high-frequency user location data streams.",
-                "Integrated <strong>Amazon Athena</strong> and <strong>AWS S3</strong> to execute serverless SQL queries over historical location data archives, significantly reducing database storage costs.",
-                "Utilized <strong>Sidekiq</strong> for asynchronous background location processing, geofencing calculations, and automated spatial event triggers.",
-                "Designed interactive spatial analytics dashboards displaying user density heatmaps, movement pattern trajectories, and automated zone alerts."
+                "Architected a spatial analytics engine on <strong>Ruby on Rails</strong> and <strong>PostgreSQL (PostGIS)</strong> to process high-frequency user location streams, powering interactive heatmaps, movement trajectories, and zone alerts.",
+                "Integrated <strong>Amazon Athena</strong> and <strong>AWS S3</strong> to execute serverless SQL queries over historical location archives, reducing primary database storage costs.",
+                "Utilized <strong>Sidekiq</strong> for asynchronous background location processing, geofencing calculations, and automated spatial event triggers."
             ]
         },
         {
             "title": "Event-Driven Background Processing Migration",
             "tech": "AWS Lambda, Amazon SQS, Amazon SNS, EventBridge, Terraform",
             "details": [
-                "Re-architected legacy polling background jobs into high-throughput <strong>Event-Driven Architecture</strong> via AWS Lambda, SQS, and EventBridge.",
-                "Decoupled microservices communication via SNS pub/sub channels, significantly improving system scalability and fault tolerance."
+                "Re-architected legacy polling background jobs into a high-throughput <strong>Event-Driven Architecture</strong> via AWS Lambda, SQS, and EventBridge.",
+                "Decoupled microservices communication via SNS pub/sub channels, improving system scalability and fault tolerance."
             ]
         },
         {
             "title": "Enterprise Datacenter to AWS Cloud Migration",
             "tech": "AWS (MGN, DMS), Terraform, EC2 Spot Instances, ElastiCache Redis",
             "details": [
-                "Architected stateless application tier by offloading session data to ElastiCache Redis, enabling dynamic auto-scaling.",
+                "Architected a stateless application tier by offloading session data to ElastiCache Redis, enabling dynamic auto-scaling.",
                 "Implemented EC2 Spot Instance fleets for batch workloads, reducing server costs by 70% while maintaining high availability."
             ]
         },
@@ -112,7 +99,7 @@ const cvData = {
             "title": "High-Throughput Serverless Data Pipeline",
             "tech": "AWS Glue, AWS Batch, Amazon EventBridge, PySpark, Amazon S3",
             "details": [
-                "Constructed serverless ETL pipeline using AWS Glue PySpark and AWS Batch to process Terabytes of telemetry data daily.",
+                "Constructed a serverless ETL pipeline using AWS Glue PySpark and AWS Batch to process Terabytes of telemetry data daily.",
                 "Automated data enrichment workflows triggered via S3 EventBridge hooks, reducing data processing runtime by 35%."
             ]
         }
@@ -125,5 +112,20 @@ const cvData = {
         "degree": "Bachelor of Science",
         "school": "Hanoi University of Science and Technology (HUST)",
         "year": "2013 – 2018"
+    }
+};
+
+const cvPresets = {
+    "rails": {
+        "title": "Senior Ruby on Rails Engineer",
+        "summary": "<strong>Senior Ruby on Rails Engineer</strong> with <strong>7+ years of experience</strong> building high-concurrency web applications, multi-tenant SaaS backends, and event-driven APIs deployed on <strong>AWS & Kubernetes</strong>. <strong>AWS Certified Solutions Architect – Professional</strong>. Proven track record in modular Rails architecture, <strong>PostgreSQL</strong> query optimization (+40% API responsiveness), <strong>Sidekiq/Redis</strong> background processing, and ≥90% RSpec test coverage."
+    },
+    "devops": {
+        "title": "Senior Software & DevOps Engineer",
+        "summary": "<strong>Senior Software & DevOps Engineer</strong> with <strong>7+ years of experience</strong> bridging <strong>Ruby on Rails</strong> backend engineering and production cloud infrastructure (<strong>AWS / OCI Kubernetes</strong>). <strong>AWS Certified Solutions Architect – Professional</strong>. Proven track record in FluxCD GitOps, Cilium eBPF networking, 3-layer Terraform IaC, VictoriaMetrics/Grafana/Loki observability, CI/CD automation (99.95% availability), and up to 70% compute cost reduction."
+    },
+    "architect": {
+        "title": "Cloud Solutions Architect",
+        "summary": "<strong>Cloud Solutions Architect</strong> with <strong>7+ years of experience</strong> designing resilient, high-availability distributed systems across <strong>AWS</strong> and <strong>OCI Kubernetes</strong>. <strong>AWS Certified Solutions Architect – Professional</strong>. Proven track record leading zero-downtime enterprise datacenter migrations (99.95% availability), multi-account VPC networking, event-driven serverless pipelines, and up to 70% compute cost optimization."
     }
 };
