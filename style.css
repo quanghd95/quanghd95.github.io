@@ -122,6 +122,10 @@ p {
     text-align: justify;
 }
 
+.summary p {
+    text-align: left;
+}
+
 /* Technical Skills Grid */
 .skills-grid {
     display: flex;

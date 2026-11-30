@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function renderCV(data) {
-    // Support role presets (?role=rails|devops|architect) and URL overrides (?title=...&email=...&phone=...)
+    // Support role presets (?role=rails|devops|devsecops|architect) and URL overrides (?title=...&email=...&phone=...)
     const urlParams = new URLSearchParams(window.location.search);
     const roleKey = urlParams.get('role');
     const preset = (typeof cvPresets !== 'undefined' && roleKey && cvPresets[roleKey]) ? cvPresets[roleKey] : null;
@@ -173,6 +173,7 @@ function initManageBar(data) {
         { value: '', label: 'Default (Rails & DevOps)' },
         { value: 'rails', label: 'Ruby on Rails Engineer' },
         { value: 'devops', label: 'Software & DevOps Engineer' },
+        { value: 'devsecops', label: 'DevSecOps Engineer' },
         { value: 'architect', label: 'Cloud Solutions Architect' }
     ];
     const currentRole = urlParams.get('role') || '';
